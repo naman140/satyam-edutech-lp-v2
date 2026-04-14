@@ -1,51 +1,11 @@
 <!DOCTYPE html>
-<!--
-=============================================================
-  SATYAM EDUTECH — FREE DEMO BOOKING LANDING PAGE
-  Production-ready | Single HTML file | Vercel-deployable
-=============================================================
-
-GOOGLE SHEETS INTEGRATION SETUP:
-─────────────────────────────────
-STEP 1: Create a Google Sheet with these column headers in Row 1:
-  A1: Timestamp  |  B1: Student Name  |  C1: Phone Number  |  D1: Class
-
-STEP 2: In the Sheet, go to Extensions > Apps Script and paste:
-
-  function doPost(e) {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var data = JSON.parse(e.postData.contents);
-    sheet.appendRow([
-      new Date(),
-      data.name,
-      data.phone,
-      data.class
-    ]);
-    return ContentService
-      .createTextOutput(JSON.stringify({status: "success"}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-STEP 3: Click Deploy > New Deployment > Web App
-  - Execute as: Me
-  - Who has access: Anyone
-  - Click Deploy, authorize, copy the Web App URL
-
-STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
-=============================================================
--->
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thank You | Satyam Edutech | Demo Booked</title>
-  <meta name="description"
-    content="Join Durgapur's most trusted commerce coaching institute. 30+ years, only 6 students per batch, 1-on-1 mentorship with Seth Sir. Book your FREE demo class today." />
-  <meta property="og:title" content="Satyam Edutech — Best Commerce Coaching in Durgapur" />
-  <meta property="og:description"
-    content="30+ years of excellence. Only 6 seats per batch. Book your FREE demo class now." />
-  <meta property="og:type" content="website" />
+  <title>You're Registered · Sunday Commerce + AI Masterclass</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -98,52 +58,52 @@ STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
       color: inherit;
     }
 
-    /* ─── UTILITIES ─── */
     .container {
       max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--orange-light);
-      color: var(--orange);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 100px;
+    /* ─── STICKY HEADER ─── */
+    #header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-label {
-      text-align: center;
-      margin-bottom: 12px;
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
     }
 
-    .section-title {
-      font-size: clamp(24px, 4vw, 38px);
+    .logo {
+      font-size: 22px;
       font-weight: 800;
-      text-align: center;
-      color: var(--text);
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .section-sub {
-      font-size: 17px;
-      color: var(--text-muted);
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 48px;
-    }
-
-    .orange {
       color: var(--orange);
+      letter-spacing: -0.5px;
     }
 
+    .logo span {
+      color: var(--text);
+      font-weight: 500;
+    }
+    
+    @media (min-width: 480px) {
+      .header-inner {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ─── BUTTONS ─── */
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--orange);
       color: #fff;
@@ -163,10 +123,11 @@ STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
       transform: translateY(-1px);
       box-shadow: 0 6px 24px rgba(255, 102, 0, 0.45);
     }
-
+    
     .btn-outline {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: transparent;
       color: var(--text);
@@ -184,672 +145,129 @@ STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
       background: var(--text);
       color: #fff;
     }
-
-    .fade-in {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+    
+    /* ─── CUSTOM FOR THANK YOU PAGE ─── */
+    
+    .section-spacing {
+      padding: 80px 0;
     }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: none;
+    
+    .text-center {
+      text-align: center;
     }
-
-    /* ─── STICKY HEADER ─── */
-    #header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
+    
+    /* Checkmark Animation */
+    .success-checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: var(--green);
+      color: white;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 64px;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+      animation: popIn 0.6s ease-out forwards;
+      opacity: 0;
+      transform: scale(0.5);
     }
-
-    .logo {
-      font-size: 22px;
+    
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .hero-title {
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 800;
-      color: var(--orange);
-      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      line-height: 1.2;
     }
-
-    .logo span {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .header-cta {
-      font-size: 15px;
-      padding: 10px 22px;
-    }
-
-    /* ─── HERO ─── */
-    #hero {
-      background: var(--bg);
-      padding: 60px 0 56px;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 4.5vw, 50px);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
+    
     .hero-sub {
       font-size: 18px;
       color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 520px;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .trust-strip {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-top: 32px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .trust-item::before {
-      content: '✓';
-      color: var(--orange);
-      font-weight: 800;
-    }
-
-    /* Hero image */
-    .hero-image {
-      width: 100%;
-      height: auto;
-      max-height: 520px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      border: 4px solid #fff;
-    }
-
-    /* <!-- REPLACE: Replace .hero-image-block with an <img> tag pointing to Seth Sir's classroom photo --> */
-
-    /* ─── PROBLEM SECTION ─── */
-    #problem {
-      padding: 72px 0;
-      background: var(--bg-alt);
-    }
-
-    .pain-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-
-    .pain-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .pain-card .icon {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .pain-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .pain-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .transition-line {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .transition-line span {
-      color: var(--orange);
-    }
-
-    /* ─── WHY SECTION ─── */
-    #why {
-      padding: 80px 0;
-      background: var(--bg);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .feature-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-
-    .feature-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-3px);
-    }
-
-    .feature-card .f-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--orange-light);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
-    }
-
-    .feature-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* ─── TESTIMONIALS ─── */
-    #testimonials {
-      padding: 80px 0;
-      background: var(--bg-alt);
-    }
-
-    .testi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
-
-    .testi-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .testi-card::before {
-      content: '"';
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      font-size: 60px;
-      color: var(--orange-light);
-      font-family: Georgia, serif;
-      line-height: 1;
-    }
-
-    .testi-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--orange-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--orange);
-      margin-bottom: 14px;
-      overflow: hidden;
-      border: 2px solid var(--orange-light);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-    }
-
-    .testi-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 50%;
-    }
-
-    .testi-name {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .testi-tag {
-      display: inline-block;
-      background: var(--orange-light);
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 100px;
-      margin-bottom: 12px;
-    }
-
-    .testi-quote {
-      font-size: 14px;
-      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
       line-height: 1.6;
     }
-
-    /* ─── HOW IT WORKS ─── */
-    #how {
-      padding: 80px 0;
-      background: var(--bg);
-    }
-
-    .steps-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      position: relative;
-      margin-bottom: 32px;
-    }
-
-    .steps-row::before {
-      content: '';
-      position: absolute;
-      top: 36px;
-      left: calc(16.66% + 24px);
-      right: calc(16.66% + 24px);
-      height: 2px;
-      background: linear-gradient(90deg, var(--orange), var(--orange-light));
-      border-radius: 2px;
-    }
-
-    .step {
-      text-align: center;
-      padding: 0 12px;
-    }
-
-    .step-num {
-      width: 72px;
-      height: 72px;
-      background: var(--orange);
-      color: #fff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      margin: 0 auto 18px;
-      box-shadow: 0 4px 18px rgba(255, 102, 0, 0.35);
-      position: relative;
-      z-index: 1;
-    }
-
-    .step h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .step p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .fee-note {
-      background: var(--orange-light);
-      border-radius: var(--radius);
-      padding: 18px 24px;
-      text-align: center;
-      font-size: 15px;
-      color: var(--text);
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    /* ─── STATS ─── */
-    #stats {
-      padding: 56px 0;
-      background: var(--orange);
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: clamp(36px, 5vw, 56px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 6px;
-      font-weight: 500;
-    }
-
-    /* ─── FORM SECTION ─── */
-    #form-section {
-      padding: 80px 0;
+    
+    .details-box {
       background: var(--bg-alt);
-    }
-
-    .form-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 20px;
-      padding: 44px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-    }
-
-    .form-title {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .form-sub {
-      font-size: 15px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 13px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: var(--font);
-      font-size: 15px;
-      color: var(--text);
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
-    }
-
-    .form-group input.error,
-    .form-group select.error {
-      border-color: #e53e3e;
-    }
-
-    .form-error {
-      font-size: 12px;
-      color: #e53e3e;
-      margin-top: 5px;
-      display: none;
-    }
-
-    .phone-wrap {
-      position: relative;
-    }
-
-    .phone-prefix {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .phone-wrap input {
-      padding-left: 46px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 16px;
-      font-size: 17px;
-      border-radius: 12px;
-      margin-top: 8px;
-    }
-
-    .form-trust {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 18px;
-    }
-
-    .form-trust span {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .call-link {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-
-    .call-link a {
-      color: var(--orange);
-      font-weight: 700;
-    }
-
-    /* Form states */
-    #form-loading,
-    #form-success,
-    #form-error-msg {
-      display: none;
-      text-align: center;
-      padding: 24px 0;
-    }
-
-    #form-success h3 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #1A1A1A;
-      margin-bottom: 8px;
-    }
-
-    #form-success p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    #form-error-msg p {
-      color: #e53e3e;
-      font-size: 15px;
-    }
-
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid var(--orange-light);
-      border-top-color: var(--orange);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      margin: 0 auto 12px;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* ─── FAQ ─── */
-    #faq {
-      padding: 80px 0;
-      background: var(--bg);
-    }
-
-    .faq-list {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .faq-item {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 20px 24px;
+      display: inline-block;
+      margin-top: 32px;
     }
-
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 22px 24px;
-      font-family: var(--font);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
+    
+    .details-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.8;
+    }
+    
+    /* What to expect */
+    .checklist {
+      max-width: 700px;
+      margin: 0 auto;
       text-align: left;
-      cursor: pointer;
+    }
+    
+    .checklist-item {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
-      transition: background 0.2s;
+      margin-bottom: 24px;
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-
-    .faq-q:hover {
-      background: var(--bg-alt);
-    }
-
-    .faq-q .faq-icon {
+    
+    .checklist-icon {
+      color: var(--green);
+      font-weight: bold;
       font-size: 20px;
-      color: var(--orange);
       flex-shrink: 0;
-      transition: transform 0.25s;
     }
-
-    .faq-a {
-      padding: 0 24px;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
+    
+    .checklist-text {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.5;
     }
-
-    .faq-a p {
-      font-size: 15px;
-      color: var(--text-muted);
-      padding-bottom: 20px;
+    
+    /* While you wait card */
+    .action-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border-left: 6px solid var(--orange);
+      text-align: left;
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.6;
     }
-
-    .faq-item.open .faq-a {
-      max-height: 200px;
-    }
-
-    .faq-item.open .faq-q {
-      background: var(--bg-alt);
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    /* ─── FINAL CTA ─── */
-    #final-cta {
-      padding: 80px 0;
-      background: var(--text);
-      text-align: center;
-    }
-
-    #final-cta h2 {
-      font-size: clamp(24px, 4vw, 42px);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    #final-cta p {
-      font-size: 17px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-bottom: 36px;
-    }
-
+    
     /* ─── FOOTER ─── */
     footer {
       background: #111;
       padding: 36px 0;
+      margin-top: 40px;
     }
 
     .footer-inner {
@@ -872,215 +290,88 @@ STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
       text-align: right;
     }
 
-    .footer-info a {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* ─── WHATSAPP FLOAT ─── */
-    #wa-btn {
-      position: fixed;
-      bottom: 28px;
-      right: 24px;
-      width: 60px;
-      height: 60px;
-      background: var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
-      z-index: 999;
-      animation: pulse-green 2.5s infinite;
-      text-decoration: none;
-    }
-
-    #wa-btn svg {
-      width: 32px;
-      height: 32px;
-      fill: #fff;
-    }
-
-    @keyframes pulse-green {
-
-      0%,
-      100% {
-        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
-      }
-
-      50% {
-        box-shadow: 0 4px 32px rgba(37, 211, 102, 0.75), 0 0 0 8px rgba(37, 211, 102, 0.12);
-      }
-    }
-
-    /* ─── MOBILE STICKY BAR ─── */
-    #mobile-bar {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 12px 20px;
-      z-index: 800;
-    }
-
-    #mobile-bar .btn-primary {
-      width: 100%;
-      justify-content: center;
-      font-size: 17px;
-      padding: 15px;
-      border-radius: 12px;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-image-block {
-        min-height: 260px;
-      }
-
-      .steps-row {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .steps-row::before {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      #mobile-bar {
-        display: block;
-      }
-
-      #wa-btn {
-        bottom: 84px;
-      }
-
-      .stats-row {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .form-wrap {
-        padding: 28px 20px;
-      }
-
-      .trust-strip {
-        gap: 14px;
-      }
-
-      .section-sub {
-        margin-bottom: 32px;
-      }
-    }
-
     @media (max-width: 480px) {
-      .hero-btns {
-        flex-direction: column;
-      }
-
-      .logo {
-        font-size: 19px;
-      }
-
-      .header-cta {
-        font-size: 13px !important;
-        padding: 8px 14px !important;
-        min-height: auto !important;
-        width: auto !important;
-      }
-
-      #mobile-bar .btn-primary {
-        font-size: 14px;
-        padding: 12px 10px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .btn-primary,
-      .btn-outline {
-        width: 100%;
-        justify-content: center;
-        min-height: 52px;
-      }
-
       .footer-info {
         text-align: left;
       }
     }
   </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBEJ83RZLS"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-WBEJ83RZLS');
-  </script>
-
-  <!-- Vercel Web Analytics -->
-  <script defer src="/_vercel/insights/script.js"></script>
-
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '916964887756652');
-  fbq('track', 'PageView');
-  // Fire Lead event only once per form submission (prevent double-count on refresh/bfcache)
-  if (!sessionStorage.getItem('lead_tracked')) {
-    fbq('track', 'Lead');
-    sessionStorage.setItem('lead_tracked', '1');
-  }
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=916964887756652&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
 </head>
 
 <body>
 
-  <!-- ─── STICKY HEADER ─── -->
+  <!-- ─── HEADER ─── -->
   <header id="header">
     <div class="container header-inner">
       <div class="logo">satyam <span>edutech</span></div>
-      <a href="#form-section" class="btn-primary header-cta">Book Free Demo</a>
     </div>
   </header>
 
-  <!-- ─── HERO ─── -->
-  
-  <section id="thank-you" style="min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 20px;">
-    <div class="container fade-in">
-      <div style="font-size:72px;margin-bottom:24px;">🎉</div>
-      <h1 class="section-title">Demo Class <span class="orange">Booked!</span></h1>
-      <p class="section-sub" style="margin-bottom: 32px; max-width: 100%;">We'll call you within 24 hours to confirm your slot.<br>Check WhatsApp for a confirmation message.</p>
-      <a href="https://wa.me/919333327604?text=Hi%2C%20I%20just%20booked%20a%20free%20demo%20class%20at%20Satyam%20Edutech!"
-        target="_blank" rel="noopener" class="btn-primary" style="font-size: 18px; padding: 18px 36px; margin: 0 auto; display: inline-flex;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#fff" style="margin-right: 8px;">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-        Message Us on WhatsApp
-      </a>
-      <div style="margin-top: 36px;">
-        <a href="index.html" class="btn-outline">← Back to Home</a>
+  <!-- ─── CONFIRMATION HERO ─── -->
+  <section class="section-spacing text-center">
+    <div class="container">
+      <div class="success-checkmark">✓</div>
+      <h1 class="hero-title">You're In. See You This Sunday.</h1>
+      <p class="hero-sub">Your payment of ₹99 is confirmed. Your seat for the Sunday Commerce + AI Masterclass is reserved.</p>
+      
+      <div class="details-box">
+        <div class="details-text">
+          📅 This Sunday · 4:00 PM · Google Meet<br>
+          📩 Your session link will be sent to you before Sunday
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ─── WHAT TO EXPECT ─── -->
+  <section style="padding: 40px 0; background: var(--bg-alt);">
+    <div class="container text-center">
+      <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 40px;">Here's What's Happening on Sunday</h2>
+      
+      <div class="checklist">
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div class="checklist-text">Seth Sir teaches a live commerce concept — no slides, no recordings, just real teaching</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div class="checklist-text">Full 12-month curriculum walkthrough for Accounts, Business Studies and Entrepreneurship</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div class="checklist-text">Sangeet walks through how Gen AI sessions work throughout the year</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div class="checklist-text">Open Q&A — every question about the batch answered honestly, no pressure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHILE YOU WAIT ─── -->
+  <section class="section-spacing text-center">
+    <div class="container">
+      <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 40px;">One Thing to Do Before Sunday</h2>
+      
+      <div class="action-card">
+        Come with one question. The best sessions happen when students and parents show up with something specific they want answered. Think about what would make you 100% confident about Class 11 Commerce — and ask it live on Sunday.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUESTIONS BEFORE SUNDAY ─── -->
+  <section style="padding-bottom: 80px;" class="text-center">
+    <div class="container">
+      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Any questions before Sunday?</h2>
+      
+      <a href="https://wa.me/919333327604" target="_blank" rel="noopener" class="btn-outline" style="border-color: var(--green); color: var(--green); margin-bottom: 12px; font-size: 16px; padding: 16px 32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp Us →
+      </a>
+      <div style="font-size: 14px; color: var(--text-muted);">We typically reply within a few hours</div>
     </div>
   </section>
 
@@ -1089,158 +380,11 @@ STEP 4: Replace YOUR_GOOGLE_SCRIPT_URL below (search for it in the JS section)
     <div class="container footer-inner">
       <div class="footer-logo">satyam edutech</div>
       <div class="footer-info">
-        <div>Durgapur, West Bengal, India</div>
         <div><a href="tel:+919333327604">+91 9333327604</a></div>
         <div style="margin-top:4px;">© 2026 Satyam Edutech. All rights reserved.</div>
       </div>
     </div>
   </footer>
 
-  <!-- ─── WHATSAPP FLOAT BUTTON ─── -->
-  <a id="wa-btn"
-    href="https://wa.me/919333327604?text=Hi%2C%20I%20want%20to%20book%20a%20demo%20class%20at%20Satyam%20Edutech"
-    target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-      <path
-        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
-  </a>
-
-  <script>
-    // ── GOOGLE SHEETS ENDPOINT ──
-    // REPLACE 'YOUR_GOOGLE_SCRIPT_URL' with your deployed Apps Script Web App URL
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgKDsvMu_O8ICfAG4X0R4tRBXaTvpfIVd_YoHV4-c6dcHtyF0tpeyPnm1Up4wZ0ZKECQ/exec';
-
-    // ── SCROLL ANIMATIONS ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // ── MOBILE STICKY BAR: show after hero ──
-        // ── FAQ ACCORDION ──
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
-        btn.setAttribute('aria-expanded', !isOpen);
-      });
-    });
-
-    // ── FORM VALIDATION & SUBMISSION ──
-    const form = document.getElementById('demo-form');
-    const submitBtn = document.getElementById('submit-btn');
-
-    function showState(state) {
-      document.getElementById('form-default').style.display = state === 'default' ? 'block' : 'none';
-      document.getElementById('form-loading').style.display = state === 'loading' ? 'block' : 'none';
-      document.getElementById('form-success').style.display = state === 'success' ? 'block' : 'none';
-      document.getElementById('form-error-msg').style.display = state === 'error' ? 'block' : 'none';
-    }
-
-    function resetForm() {
-      form.reset();
-      showState('default');
-      submitBtn.disabled = false;
-    }
-
-    function setFieldError(fieldId, errorId, show) {
-      const field = document.getElementById(fieldId);
-      const errEl = document.getElementById(errorId);
-      if (show) {
-        field.classList.add('error');
-        errEl.style.display = 'block';
-      } else {
-        field.classList.remove('error');
-        errEl.style.display = 'none';
-      }
-    }
-
-    function validate() {
-      let valid = true;
-      const name = document.getElementById('student-name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const cls = document.getElementById('class-select').value;
-
-      const nameInvalid = name.length < 2;
-      const phoneInvalid = !/^\d{10}$/.test(phone);
-      const classInvalid = !cls;
-
-      setFieldError('student-name', 'name-error', nameInvalid);
-      setFieldError('phone', 'phone-error', phoneInvalid);
-      setFieldError('class-select', 'class-error', classInvalid);
-
-      if (nameInvalid || phoneInvalid || classInvalid) valid = false;
-      return valid;
-    }
-
-    // Clear errors on input
-    ['student-name', 'phone', 'class-select'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', () => {
-        el.classList.remove('error');
-        const errId = id === 'student-name' ? 'name-error' : id === 'phone' ? 'phone-error' : 'class-error';
-        document.getElementById(errId).style.display = 'none';
-      });
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!validate()) return;
-
-      submitBtn.disabled = true;
-      showState('loading');
-
-      const payload = {
-        name: document.getElementById('student-name').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        class: document.getElementById('class-select').value
-      };
-
-      // If no URL configured yet, show success anyway (dev mode)
-      if (SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL') {
-        setTimeout(() => showState('success'), 1200);
-        return;
-      }
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        // no-cors means we can't read the response; assume success
-        showState('success');
-      } catch (err) {
-        console.error(err);
-        showState('error');
-        submitBtn.disabled = false;
-      }
-    });
-
-    // Format phone number on input to handle pasted numbers with country code
-    const phoneInput = document.getElementById('phone');
-    phoneInput.addEventListener('input', function() {
-      // Remove all non-digit characters
-      let val = this.value.replace(/\D/g, '');
-      
-      // If user pasted number with country code (e.g., 919876543210)
-      if (val.startsWith('91') && val.length > 10) {
-        val = val.substring(2);
-      }
-      
-      // Enforce 10 digit limit and update value
-      this.value = val.substring(0, 10);
-    });
-
-    // Only allow digits in phone field
-    phoneInput.addEventListener('keypress', (e) => {
-      if (!/[0-9]/.test(e.key)) e.preventDefault();
-    });
-  </script>
 </body>
-
 </html>
